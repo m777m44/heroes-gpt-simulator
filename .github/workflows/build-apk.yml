@@ -1,0 +1,53 @@
+name: Build & Publish APK (HEROESGPT)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Generate signing key & build signed APK
+        env:
+          KS_PATH: /tmp/heroes-release.jks
+          KS_PASS: HeroesGPT2026
+        run: |
+          keytool -genkeypair -v -keystore "$KS_PATH" -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias heroes -storepass "$KS_PASS" -keypass "$KS_PASS" \
+            -dname "CN=HEROESGPT, OU=Apps, O=HEROESGPT, L=Global, S=Global, C=US"
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          gradle assembleRelease --no-daemon
+          APK="app/build/outputs/apk/release/app-release.apk"
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$APK"
+          cp "$APK" "/tmp/heroes-car.apk"
+          cp "$APK" "/tmp/app-release.apk"
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: heroes-car-apk
+          path: /tmp/heroes-car.apk
+      - name: Publish GitHub Release (Latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.${GITHUB_RUN_NUMBER}"
+          SHA=$(sha256sum "/tmp/heroes-car.apk" | awk '{print $1}')
+          NOTES="Built & published automatically by **HEROESGPT**.\n\n- **APK:** heroes-car.apk\n- **SHA-256:** \`${SHA}\`\n\n© 2026 HEROESGPT"
+          gh release create "$TAG" "/tmp/heroes-car.apk" "/tmp/app-release.apk" \
+            --title "heroes-car ${TAG}" --notes "$(echo -e "$NOTES")" --latest

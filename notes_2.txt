@@ -1,0 +1,28 @@
+public/
+  assets/models/cars/
+  assets/models/environment/
+
+scripts/
+  download-sketchfab.mjs
+  optimize-assets.mjs
+  sketchfab-assets.json
+
+src/
+  core/
+  physics/
+  render/
+  entities/
+  systems/
+  ui/
+  assets/
+  i18n/
+  utils/
+
+tests/
+index.html
+package.json
+tsconfig.json
+vite.config.ts
+README.md
+CREDITS.md
+CHANGELOG.md

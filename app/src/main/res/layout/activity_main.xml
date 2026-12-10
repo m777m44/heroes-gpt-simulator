@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A">
+
+    <!-- Loading -->
+    <LinearLayout
+        android:id="@+id/loadingLayout"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:orientation="vertical" android:padding="24dp">
+
+        <ProgressBar
+            android:id="@+id/progressLoading"
+            style="?android:attr/progressBarStyleLarge"
+            android:layout_width="64dp" android:layout_height="64dp"
+            android:indeterminateTint="#38BDF8" />
+
+        <TextView
+            android:id="@+id/tvLoading"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center" android:text="جاري تجهيز Heroes GPT..."
+            android:textColor="#FFFFFF" android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="لن تبقى الشاشة فارغة — ستظهر رسالة خطأ مع إعادة المحاولة عند أي مشكلة"
+            android:textColor="#94A3B8" android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Error -->
+    <LinearLayout
+        android:id="@+id/errorLayout"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:orientation="vertical"
+        android:padding="24dp" android:visibility="gone">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="⚠️" android:textSize="56sp" />
+
+        <TextView
+            android:id="@+id/tvError"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:gravity="center"
+            android:text="حدث خطأ أثناء التحميل"
+            android:textColor="#FFFFFF" android:textSize="17sp" />
+
+        <Button
+            android:id="@+id/btnRetry"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:paddingHorizontal="32dp"
+            android:paddingVertical="10dp" android:text="إعادة المحاولة"
+            android:textColor="#FFFFFF" android:backgroundTint="#0284C7" />
+    </LinearLayout>
+
+    <!-- Content : الواجهة الرئيسية -->
+    <LinearLayout
+        android:id="@+id/contentLayout"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:orientation="vertical"
+        android:padding="24dp" android:visibility="gone">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🤖" android:textSize="64sp" />
+
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Heroes GPT" android:textColor="#FFFFFF"
+            android:textSize="34sp" android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:gravity="center"
+            android:text="أهلاً بك! التطبيق يعمل الآن بنجاح ✅"
+            android:textColor="#E2E8F0" android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="center"
+            android:text="تم تحميل الواجهة الرئيسية. تم إصلاح الشاشة الفارغة."
+            android:textColor="#94A3B8" android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnStart"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="28dp" android:paddingHorizontal="32dp"
+            android:paddingVertical="10dp" android:text="ابدأ المحادثة"
+            android:textColor="#FFFFFF" android:backgroundTint="#0284C7" />
+    </LinearLayout>
+
+</FrameLayout>

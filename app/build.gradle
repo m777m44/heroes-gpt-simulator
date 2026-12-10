@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.heroes.heroes_gpt_simulator'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.heroes.heroes_gpt_simulator'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            def ks = file(System.getenv('KS_PATH') ?: 'release.jks')
+            if (ks.exists()) {
+                storeFile ks
+                storePassword System.getenv('KS_PASS') ?: 'HeroesGPT2026'
+                keyAlias 'heroes'
+                keyPassword System.getenv('KS_PASS') ?: 'HeroesGPT2026'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}

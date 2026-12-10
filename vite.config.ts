@@ -1,0 +1,7 @@
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  server: { port: 3000, open: true },
+  build: { target: 'esnext', assetsInlineLimit: 0 },
+  optimizeDeps: { include: ['three', '@dimforge/rapier3d-compat', 'gsap'] }
+});

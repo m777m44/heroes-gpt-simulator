@@ -1,0 +1,5 @@
+├── script.sh        # نقطة الدخول الوحيدة (POSIX sh)
+├── simulator.py     # سيرفر HTTP بـ Python stdlib فقط
+├── index.html       # واجهة HTML ثابتة
+├── style.css        # تنسيقات CSS
+└── app.js           # منطق Vanilla JS (بلا مكتبات)
