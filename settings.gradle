@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = 'heroes-car'
+rootProject.name = 'heroes-smart-app'
 include ':app'
